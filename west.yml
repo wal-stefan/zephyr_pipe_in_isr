@@ -1,0 +1,29 @@
+manifest:
+  version: 0.8
+
+  defaults:
+    remote: upstream
+
+  remotes:
+    - name: upstream
+      url-base: https://github.com/zephyrproject-rtos
+
+  self:
+    path: pipe
+
+  projects:
+    - name: zephyr
+      revision: v4.3.0
+      path: deps/zephyr
+      west-commands: scripts/west-commands.yml
+    - name: cmsis_6
+      revision: 30a859f44ef8ab4dc8f84b03ed586fd16ccf9d74
+      path: deps/modules/hal/cmsis_6
+      groups:
+        - hal
+    - name: hal_stm32
+      revision: 286dd285b5bb4fddafdfff27b5405264e5a61bfe
+      path: deps/modules/hal/stm32
+      groups:
+        - hal
+

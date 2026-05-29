@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "openocd launch",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceRoot}",
+            "executable": "${workspaceRoot}/build/zephyr/zephyr.elf",
+            "loadFiles": [
+                "${workspaceRoot}/build/zephyr/zephyr.hex"
+            ],
+            "device": "${config:cortex_debug_device}",
+            "interface": "swd",
+            "svdFile": "${workspaceRoot}/boards/${config:west_board}/${config:cortex_debug_svd_file}",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "raw",
+            "rtos": "auto",
+            "searchDir": [
+                "${workspaceRoot}/boards/${config:west_board}",
+                "${env:ZEPHYR_SDK_INSTALL_DIR}/sysroots/x86_64-pokysdk-linux/usr/share/openocd/scripts"
+            ],
+            "configFiles": [
+                "${workspaceRoot}/boards/${config:west_board}/openocd.cfg"
+            ],
+            "preLaunchTask": "West Build Debug"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+/{
+    aliases {
+        app-counter = &counters2;
+    };
+};
+
+&timers2 {
+    counters2: counter {
+        status = "okay";
+    };
+};

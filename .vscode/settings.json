@@ -1,0 +1,24 @@
+{
+    "zephyr_workspace": "/home/swa/zephyrproject",
+    /** ******************************************************************
+     * Set/select Zephyr's board name, reference with ${config:west_board}
+     */
+    // "west_board": "nucleo_f767zi",
+    // "west_board": "nucleo_g491re",
+    "west_board": "nucleo_g474re",
+    /** ******************************************************************
+     * Set/select cortex-debug's device name
+     */
+    // "cortex_debug_device": "STM32G491CE",
+    "cortex_debug_device": "DUMMY_DEVICE",
+    /** ******************************************************************
+     * Set/select cortex_debug's svd-file name
+     */
+    // "cortex_debug_svd_file": "STM32F767.svd",
+    "cortex_debug_svd_file": "STM32G474xx.svd",
+    /** *****************************************************************/
+    "cortex-debug.armToolchainPath": "${env:ZEPHYR_SDK_INSTALL_DIR}/arm-zephyr-eabi/bin/",
+    "cortex-debug.armToolchainPrefix": "arm-zephyr-eabi",
+    "cortex-debug.enableTelemetry": false,
+    "cortex-debug.openocdPath.linux": "${env:ZEPHYR_SDK_INSTALL_DIR}/sysroots/x86_64-pokysdk-linux/usr/bin/openocd",
+}
